@@ -149,3 +149,22 @@ Hasil evaluasi dapat dilihat pada menu Data Sensor. Nilai metrik digunakan untuk
 ## 10. Disclaimer
 
 PeatGuard merupakan prototipe akademik untuk keperluan pembelajaran dan evaluasi UAS. Aplikasi ini bukan sistem peringatan dini kebakaran lahan gambut resmi dan tidak digunakan sebagai pengganti keputusan pihak berwenang.
+
+## 11. Tangkapan Layar
+
+### Kalender Risiko
+![Kalender Risiko](Dokumentasi_Pengujian_PeatGuard/01_Kalender_Risiko.png)
+![Detail Kalender](Dokumentasi_Pengujian_PeatGuard/02_Kalender_Risiko_Lanjutan.png)
+
+### Data Sensor dan Evaluasi
+![Data Sensor](Dokumentasi_Pengujian_PeatGuard/03_Data_Sensor.png)
+![Evaluasi Akurasi](Dokumentasi_Pengujian_PeatGuard/04_Evaluasi_Akurasi.png)
+
+### Metodologi
+![Metodologi](Dokumentasi_Pengujian_PeatGuard/05_Halaman_Methodology.png)
+
+### Grafik
+![Water Table](Dokumentasi_Pengujian_PeatGuard/06_Grafik_Water_Table.png)
+![Temperature](Dokumentasi_Pengujian_PeatGuard/07_Grafik_Temperature.png)
+![Soil Moisture](Dokumentasi_Pengujian_PeatGuard/08_Grafik_Soil_Moisture.png)
+![Rainfall](Dokumentasi_Pengujian_PeatGuard/09_Grafik_Rainfall.png)
