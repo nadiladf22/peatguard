@@ -81,7 +81,7 @@ Repository GitHub proyek:
 
 Website PeatGuard:
 
-[https://peatguard-rosy.vercel.app](https://peatguard-rosy.vercel.app)
+[https://peatguard-mwba.vercel.app](https://peatguard-mwba.vercel.app)
 
 ### Konfigurasi Vercel
 - **Framework Preset:** Vite
@@ -123,7 +123,7 @@ Evaluasi metode imputasi dihitung secara otomatis di browser berdasarkan dataset
 Evaluasi menggunakan pemilihan acak deterministik dengan seed tetap, yaitu sekitar 10% nilai yang diketahui pada setiap variabel. Penggunaan seed tetap memungkinkan hasil evaluasi direproduksi.
 
 Metrik evaluasi yang digunakan:
-- **RMSE (Root Mean Square Error):** Mengukur rata-rata error kuadrat.
+- **RMSE (Root Mean Square Error):** Akar dari rata-rata kuadrat selisih antara nilai prediksi dan nilai aktual.
 - **MAE (Mean Absolute Error):** Mengukur rata-rata kesalahan absolut.
 - **MAPE (Mean Absolute Percentage Error):** Mengukur kesalahan persentase absolut. Nilai aktual nol tidak dimasukkan dalam perhitungan MAPE.
 
