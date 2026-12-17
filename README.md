@@ -1,151 +1,76 @@
-# PeatGuard — Kalender Panas Risiko Kebakaran Lahan Gambut
+# PeatGuard – Peatland Fire Risk Monitoring System
 
-**Proyek UAS Sistem Informasi Kehutanan**  
+**UAS Sistem Informasi Kehutanan**  
 Program Studi Teknologi Rekayasa Perangkat Lunak (TRPL)  
 Politeknik Pertanian Negeri Samarinda
 
-PeatGuard merupakan aplikasi web prototipe untuk memantau dan mengklasifikasikan risiko kebakaran lahan gambut melalui kalender heatmap berdasarkan data pengamatan lingkungan.
+PeatGuard is a web-based academic prototype designed to monitor and classify peatland fire risk using daily environmental observation data from Sabangau, Central Kalimantan.
 
-## 1. Konsep Proyek
+## 🌐 Live Demo
 
-- **Konsep:** Digit NIM 5 — Kalender Panas Risiko (*Daily Risk Heatmap*)
-- **Pengguna sasaran:** Pengelola lahan gambut
-- **Lokasi data:** Sabangau
-- **Platform:** Web
-- **Teknologi:** React, Vite, JavaScript
+[https://peatguard-mwba.vercel.app/](https://peatguard-mwba.vercel.app/)
 
-## 2. Fitur Aplikasi
+## 📌 Project Overview
 
-- Dataset Sabangau berisi 192 pengamatan yang disimpan di `public/data/sabangau_sample.csv`.
-- Parser CSV mendukung desimal koma dan nilai kosong.
-- Tabel sensor, grafik deret waktu, serta penanda data hilang.
-- Imputasi data menggunakan interpolasi linier dan *moving average*.
-- Evaluasi metode imputasi menggunakan simulasi masking sekitar 10%, RMSE, MAE, dan MAPE.
-- Proyeksi muka air tanah empat langkah menggunakan regresi linier dari maksimal 30 titik terakhir.
-- Klasifikasi risiko ke dalam empat tingkat: Rendah, Sedang, Tinggi, dan Ekstrem.
-- Kalender heatmap risiko harian.
-- Rekomendasi tindakan berdasarkan tingkat risiko.
-- Halaman metodologi dan keterbatasan sistem.
-- Fitur ekspor hasil analisis ke CSV.
+PeatGuard provides an interactive dashboard for analyzing peatland environmental conditions and visualizing fire risk levels through a daily risk calendar.
 
-## 3. Menjalankan Aplikasi Secara Lokal
+The application uses 192 daily observations and supports missing-data imputation, sensor data visualization, and short-term groundwater level projection.
 
-### Persyaratan
-- Node.js versi LTS
-- Visual Studio Code
-- Browser Google Chrome atau browser modern lainnya
+## ✨ Features
 
-### Langkah menjalankan
-1. Ekstrak folder proyek PeatGuard.
-2. Buka folder `peatguard` menggunakan Visual Studio Code.
-3. Buka terminal pada folder proyek.
-4. Instal dependensi dengan perintah:
+- **Summary Dashboard** – Displays observation statistics and fire risk summaries.
+- **Risk Calendar** – Interactive heatmap for daily peatland fire risk classification.
+- **Sensor Data** – Displays daily temperature, groundwater level, soil moisture, rainfall, and risk labels.
+- **Missing Data Imputation** – Compares Linear Interpolation and Moving Average methods.
+- **Method Evaluation** – Evaluates imputation accuracy using RMSE, MAPE, and MAE.
+- **Time Series Chart** – Visualizes original and imputed sensor data.
+- **CSV Export** – Exports analyzed sensor data.
+- **Methodology** – Explains methods, assumptions, and application limitations.
 
-   ```bash
-   npm install
-   ```
+## 🖥️ Application Screenshots
 
-5. Jalankan aplikasi:
+### 1. Summary Dashboard
+Displays the main dashboard, observation statistics, and risk heatmap.
 
-   ```bash
-   npm run dev
-   ```
+### 2. Risk Calendar
+Displays the complete daily risk calendar and sensor details for selected days.
 
-6. Buka alamat lokal yang ditampilkan oleh Vite. Secara umum:
+### 3. Sensor Data
+Displays the daily sensor observation table and imputation evaluation results.
 
-   ```text
-   http://localhost:5173
-   ```
+### 4. Methodology
+Describes the dataset, imputation methods, evaluation metrics, and risk classification assumptions.
 
-## 4. Build Produksi
+## 🛠️ Technologies Used
 
-Untuk membuat build aplikasi:
+- React
+- Vite
+- JavaScript
+- Recharts
+- Lucide React
+- CSV Dataset
+- GitHub
+- Vercel
 
-```bash
-npm run build
-```
+## 📊 Dataset
 
-Untuk melihat hasil build secara lokal:
+- **Location:** Sabangau, Central Kalimantan, Indonesia
+- **Total observations:** 192 daily observations
+- **Environmental variables:** Temperature, groundwater level, soil moisture, and rainfall
+- **Data source:** Sabangau sample dataset used for academic purposes
 
-```bash
-npm run preview
-```
+## 🔬 Methods
 
-Hasil build produksi tersimpan pada folder `dist`.
+- Linear Interpolation
+- Moving Average
+- Linear Regression for short-term groundwater level projection
+- RMSE, MAPE, and MAE for imputation evaluation
 
-## 5. Deploy ke GitHub dan Vercel
+## ⚠️ Disclaimer
 
-Repository GitHub proyek:
+PeatGuard is an academic prototype developed for educational purposes. It is not an official early warning system and does not replace field measurements, expert validation, or authorized agency procedures.
 
-[https://github.com/nadiladf22/peatguard](https://github.com/nadiladf22/peatguard)
+## 👩‍💻 Developer
 
-Website PeatGuard:
-
-[https://peatguard-rosy.vercel.app](https://peatguard-rosy.vercel.app)
-
-### Konfigurasi Vercel
-- **Framework Preset:** Vite
-- **Build Command:** `npm run build`
-- **Output Directory:** `dist`
-- **Install Command:** `npm install`
-- **Environment Variables:** Tidak diperlukan untuk prototipe ini.
-
-Aplikasi dapat diperbarui melalui repository GitHub yang terhubung dengan Vercel.
-
-## 6. Aturan Klasifikasi Risiko
-
-Klasifikasi risiko pada aplikasi menggunakan sistem skor berbasis aturan prototipe.
-
-| Parameter | Kondisi | Skor |
-|---|---|---:|
-| Water Table | ≤ −0,4 m | +2 |
-| Water Table | ≤ −0,6 m | +1 tambahan |
-| Soil Moisture | < 40% | +1 |
-| Soil Moisture | < 30% | +1 tambahan |
-| Rainfall | < 1 mm | +1 |
-| Temperature | ≥ 32°C | +1 |
-
-### Tingkat Risiko
-
-| Total Skor | Tingkat Risiko |
-|---|---|
-| 0–1 | Rendah |
-| 2–3 | Sedang |
-| 4 | Tinggi |
-| ≥ 5 | Ekstrem |
-
-Ambang variabel pendukung merupakan asumsi operasional untuk prototipe akademik, bukan ambang regulasi. Rekomendasi tindakan pada aplikasi bersifat edukatif.
-
-## 7. Ringkasan Evaluasi
-
-Evaluasi metode imputasi dihitung secara otomatis di browser berdasarkan dataset yang dimuat.
-
-Evaluasi menggunakan pemilihan acak deterministik dengan seed tetap, yaitu sekitar 10% nilai yang diketahui pada setiap variabel. Penggunaan seed tetap memungkinkan hasil evaluasi direproduksi.
-
-Metrik evaluasi yang digunakan:
-- **RMSE (Root Mean Square Error):** Mengukur rata-rata error kuadrat.
-- **MAE (Mean Absolute Error):** Mengukur rata-rata kesalahan absolut.
-- **MAPE (Mean Absolute Percentage Error):** Mengukur kesalahan persentase absolut. Nilai aktual nol tidak dimasukkan dalam perhitungan MAPE.
-
-Hasil evaluasi dapat dilihat pada menu Data Sensor. Nilai metrik digunakan untuk membandingkan kinerja metode imputasi pada data uji.
-
-## 8. Keterbatasan Sistem
-
-- Regresi linier sederhana hanya digunakan sebagai baseline untuk proyeksi tren jangka pendek.
-- Aturan klasifikasi risiko merupakan prototipe dan belum menggantikan model PFVI yang tervalidasi.
-- Aplikasi belum menggunakan data cuaca real-time.
-- Keakuratan sistem bergantung pada kualitas data dan verifikasi sensor.
-- Hasil aplikasi tidak menggantikan inspeksi lapangan atau keputusan lembaga berwenang.
-- Dataset Sabangau digunakan sebagai data pengamatan untuk keperluan tugas akademik.
-
-## 9. Referensi
-
-- Peraturan Pemerintah Republik Indonesia Nomor 57 Tahun 2016.
-- Mahdiyasa et al. (2025). *Ecological Informatics*. DOI: [10.1016/j.ecoinf.2025.103532](https://doi.org/10.1016/j.ecoinf.2025.103532).
-- Taufik et al. (2022). *Agricultural and Forest Meteorology*.
-- Syam’ani (2025). *Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine*. Vol. 1. ULM Press.
-- Dataset `sabangau_sample.csv`, berisi 192 pengamatan harian lahan gambut Sabangau.
-
-## 10. Disclaimer
-
-PeatGuard merupakan prototipe akademik untuk keperluan pembelajaran dan evaluasi UAS. Aplikasi ini bukan sistem peringatan dini kebakaran lahan gambut resmi dan tidak digunakan sebagai pengganti keputusan pihak berwenang.
+Program Studi Teknologi Rekayasa Perangkat Lunak (TRPL)  
+Politeknik Pertanian Negeri Samarinda
